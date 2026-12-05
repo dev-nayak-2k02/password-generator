@@ -2,11 +2,33 @@ let inp = document.querySelector('input');
 let btn = document.querySelector('.generate-btn');
 
 btn.addEventListener('click', (event)=>{
-    document.querySelector('input').value = 'value is here!'
+    document.querySelector('input').value = `${passwordManager()}`
 })
 
-let passwordManager = {
-    init: function(){
-        
+let passwordManager = function () {
+    const length = 12;
+
+    const uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowercase = "abcdefghijklmnopqrstuvwxyz";
+    const numbers = "0123456789";
+    const symbols = "!@#$%^&*";
+
+    const allChars = uppercase + lowercase + numbers + symbols;
+
+    function passwordCreator(){
+        let password = '';
+        password += uppercase[Math.floor(Math.random() * uppercase.length)];
+        password += lowercase[Math.floor(Math.random() * lowercase.length)];
+        password += numbers[Math.floor(Math.random() * numbers.length)];
+        password += symbols[Math.floor(Math.random() * symbols.length)];
+
+        while(length > password.length){
+            password += allChars[Math.floor(Math.random() * allChars.length)];
+        }
+
+        return password;
     }
+
+    let passwordHolder = passwordCreator();
+    return passwordHolder;
 }
